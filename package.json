@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "rm -rf /tmp/myan-type-test && tsc src/lib/myanmar/__tests__/myanmar.test.ts --rootDir src --module commonjs --moduleResolution node --target es2022 --esModuleInterop --skipLibCheck --outDir /tmp/myan-type-test && node --test /tmp/myan-type-test/lib/myanmar/__tests__/myanmar.test.js"
   },
   "dependencies": {
     "next": "16.5.0",
