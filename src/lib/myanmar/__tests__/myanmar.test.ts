@@ -13,6 +13,7 @@ import {
   mapQwertyKeyToMyanmar,
 } from "../keymap";
 import { calculateTypingMetrics } from "../metrics";
+import { DRILL_LESSONS } from "../../../data/drills";
 import { MYANMAR_QUOTES } from "../../../data/quotes";
 import { BEGINNER_WORDS } from "../../../data/words-beginner";
 import { STANDARD_WORDS } from "../../../data/words-standard";
@@ -146,6 +147,33 @@ describe("Myanmar word pools", () => {
           normalizeMyanmarOrder(word),
           word.normalize("NFC"),
           `Non-canonical Unicode order in ${name}: ${word}`
+        );
+      }
+    }
+  });
+});
+
+describe("Myanmar drill lessons", () => {
+  it("contains valid canonical Unicode tokens and unique drill IDs", () => {
+    const ids = new Set<string>();
+    for (const lesson of DRILL_LESSONS) {
+      assert.equal(ids.has(lesson.id), false, `Duplicate drill id ${lesson.id}`);
+      ids.add(lesson.id);
+      assert.ok(lesson.tokens.length >= 15, `Too few tokens in ${lesson.id}`);
+      for (const token of lesson.tokens) {
+        assert.ok(
+          token.length > 0 && !/\s/.test(token),
+          `Invalid token in drill ${lesson.id}: ${token}`
+        );
+        assert.equal(
+          looksLikeZawgyi(token),
+          false,
+          `Zawgyi detected in drill ${lesson.id}: ${token}`
+        );
+        assert.equal(
+          normalizeMyanmarOrder(token),
+          token.normalize("NFC"),
+          `Non-canonical Unicode order in drill ${lesson.id}: ${token}`
         );
       }
     }
